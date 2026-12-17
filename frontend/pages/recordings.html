@@ -1,0 +1,66 @@
+<section id="recordings-page" class="app-page d-none">
+    <div class="page-heading">
+        <div>
+            <h2>Semua Rekaman</h2>
+            <p>Kelola file audio perkuliahan, pantau status transkripsi, dan bersihkan penyimpanan.</p>
+        </div>
+
+        <button type="button" class="btn btn-primary" data-page="upload-page">
+            <svg class="icon-sm"><use href="assets/icons.svg#icon-plus"></use></svg>
+            <span>Upload Audio</span>
+        </button>
+    </div>
+
+    <!-- Quick Drag & Drop Upload Strip -->
+    <div id="quick-upload-dropzone" class="quick-dropzone" role="button" tabindex="0" title="Klik atau seret file audio ke sini untuk langsung mengunggah">
+        <input type="file" id="quick-audio-input" class="d-none" accept=".mp3,.wav,.m4a,.ogg,.flac">
+        <div class="quick-dropzone-left">
+            <div class="quick-dropzone-icon">
+                <svg class="icon-md"><use href="assets/icons.svg#icon-cloud-upload"></use></svg>
+            </div>
+            <div>
+                <strong>Unggah Cepat Audio</strong>
+                <p>Seret file ke area ini atau klik untuk memilih (MP3, WAV, M4A, OGG, FLAC · Maks. 200 MB)</p>
+            </div>
+        </div>
+        <span class="btn btn-outline-primary btn-sm">Pilih File</span>
+    </div>
+
+    <div class="content-card recordings-table-card">
+        <div class="recordings-toolbar">
+            <div class="search-box">
+                <svg class="search-icon"><use href="assets/icons.svg#icon-search"></use></svg>
+                <input type="search" id="recording-search" class="form-control" placeholder="Cari nama file rekaman...">
+            </div>
+
+            <select id="recording-filter" class="form-select recording-filter">
+                <option value="all">Semua Status</option>
+                <option value="uploaded">Menunggu</option>
+                <option value="processing">Sedang Diproses</option>
+                <option value="completed">Selesai</option>
+                <option value="failed">Gagal</option>
+            </select>
+
+            <button type="button" id="refresh-recordings" class="btn btn-outline-primary">
+                <svg class="icon-xs"><use href="assets/icons.svg#icon-refresh"></use></svg>
+                <span>Refresh</span>
+            </button>
+        </div>
+
+        <!-- Bulk Action Bar -->
+        <div id="bulk-action-bar" class="bulk-action-bar d-none">
+            <div class="bulk-action-info">
+                <span id="bulk-selected-count" class="bulk-count-pill">0 dipilih</span>
+                <span>Pilih aksi massal untuk rekaman terpilih.</span>
+            </div>
+            <div class="bulk-action-buttons">
+                <button type="button" id="bulk-clear-btn" class="btn btn-outline-secondary btn-sm">Batal Pilih</button>
+                <button type="button" id="bulk-delete-btn" class="btn btn-danger btn-sm">Hapus Terpilih</button>
+            </div>
+        </div>
+
+        <div id="recordings-list" class="recordings-table-wrapper">
+            <p class="text-muted">Memuat daftar rekaman...</p>
+        </div>
+    </div>
+</section>

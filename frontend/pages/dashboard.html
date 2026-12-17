@@ -1,0 +1,169 @@
+<section id="dashboard-page" class="app-page">
+
+    <!-- WELCOME HERO -->
+    <div class="dashboard-hero">
+        <div class="dashboard-hero-content">
+            <span class="dashboard-hero-label">ASISTEN PERKULIAHAN AI</span>
+            <h2>Selamat datang kembali, <span id="dashboard-welcome-name">Pengguna</span></h2>
+            <p>
+                Kelola rekaman perkuliahan, ubah audio menjadi transkrip, dan pahami materi lebih mudah dengan bantuan AI lokal.
+            </p>
+
+            <div class="dashboard-hero-actions">
+                <button type="button" class="btn btn-hero-primary" data-page="upload-page">
+                    <svg class="icon-sm"><use href="assets/icons.svg#icon-cloud-upload"></use></svg>
+                    <span>Upload Audio</span>
+                </button>
+
+                <button type="button" class="btn btn-hero-light" data-page="recordings-page">
+                    <svg class="icon-sm"><use href="assets/icons.svg#icon-list"></use></svg>
+                    <span>Lihat Rekaman</span>
+                </button>
+
+                <div class="hero-local-pill">
+                    <svg class="icon-xs icon-emerald"><use href="assets/icons.svg#icon-cpu"></use></svg>
+                    <span>100% Lokal</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ilustrasi Laptop & Mikrofon Studio -->
+        <div class="dashboard-hero-illustration">
+            <img src="assets/images/hero-studio.svg" alt="Ilustrasi Studio LectureAI">
+        </div>
+    </div>
+
+    <!-- STATISTICS HEADING -->
+    <div class="dashboard-section-heading">
+        <h4>Ringkasan Aktivitas</h4>
+        <p>Gambaran aktivitas perkuliahanmu di LectureAI.</p>
+    </div>
+
+    <!-- STATISTICS GRID (4 CARDS) -->
+    <div class="statistics-grid">
+        <div class="stat-card">
+            <div class="stat-icon stat-blue">
+                <svg class="icon-lg"><use href="assets/icons.svg#icon-waveform"></use></svg>
+            </div>
+            <div>
+                <span>Total Rekaman</span>
+                <h3 id="stat-total-recordings">0</h3>
+                <small>Semua audio yang diunggah</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon stat-green">
+                <svg class="icon-lg"><use href="assets/icons.svg#icon-check-circle"></use></svg>
+            </div>
+            <div>
+                <span>Transkripsi Selesai</span>
+                <h3 id="stat-completed-recordings">0</h3>
+                <small>Rekaman berhasil diproses</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon stat-orange">
+                <svg class="icon-lg"><use href="assets/icons.svg#icon-clock"></use></svg>
+            </div>
+            <div>
+                <span>Sedang Diproses</span>
+                <h3 id="stat-processing-recordings">0</h3>
+                <small>Rekaman dalam antrean</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon stat-purple">
+                <svg class="icon-lg"><use href="assets/icons.svg#icon-sparkles"></use></svg>
+            </div>
+            <div>
+                <span>Ringkasan AI</span>
+                <h3 id="stat-total-summaries">0</h3>
+                <small>Ringkasan yang tersedia</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- BARIS TENGAH: KARTU PINTASAN UPLOAD + REKAMAN TERBARU -->
+    <div class="dashboard-main-grid">
+        <div class="content-card quick-upload-card">
+            <div class="card-title-row">
+                <div class="card-icon-badge icon-blue-bg">
+                    <svg class="icon-md"><use href="assets/icons.svg#icon-cloud-upload"></use></svg>
+                </div>
+                <div>
+                    <h4>Buat Ringkasan Baru</h4>
+                    <p>Upload rekaman kuliah untuk mendapatkan transkripsi dan ringkasan AI.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-upload-shortcut" data-page="upload-page" role="button" tabindex="0">
+                <div class="shortcut-icon-circle">
+                    <svg class="icon-lg"><use href="assets/icons.svg#icon-cloud-upload"></use></svg>
+                </div>
+                <h5>Unggah File Audio Kuliah</h5>
+                <p>Klik di sini untuk membuka halaman Upload Audio</p>
+                <span class="btn btn-primary btn-sm">
+                    <svg class="icon-xs"><use href="assets/icons.svg#icon-folder"></use></svg>
+                    <span>Ke Halaman Upload</span>
+                </span>
+                <small>MP3, WAV, M4A, OGG, FLAC • Maks. 200 MB</small>
+            </div>
+        </div>
+
+        <div class="content-card recent-recordings-card">
+            <div class="content-card-header">
+                <div>
+                    <h4>Rekaman Terbaru</h4>
+                    <p>Aktivitas rekaman terakhir.</p>
+                </div>
+                <button type="button" class="btn btn-outline-primary btn-sm" data-page="recordings-page">
+                    <span>Lihat Semua</span>
+                    <svg class="icon-xs"><use href="assets/icons.svg#icon-arrow-right"></use></svg>
+                </button>
+            </div>
+
+            <div id="dashboard-recent-recordings">
+                <p class="text-muted">Memuat rekaman...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK INFORMATION / FITUR UNGGULAN -->
+    <div class="content-card system-features-card">
+        <div class="system-features-header">
+            <h4>Belajar lebih terorganisir dengan LectureAI</h4>
+            <p>
+                LectureAI menggunakan Whisper untuk mentranskripsikan rekaman perkuliahan dan Ollama untuk menghasilkan ringkasan materi secara lokal di perangkatmu.
+            </p>
+        </div>
+
+        <div class="features-three-grid">
+            <div class="feature-item">
+                <div class="feature-circle icon-amber-bg">
+                    <svg class="icon-md"><use href="assets/icons.svg#icon-zap"></use></svg>
+                </div>
+                <h5>Transkripsi Cepat</h5>
+                <span>Dengan Whisper Lokal</span>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-circle icon-purple-bg">
+                    <svg class="icon-md"><use href="assets/icons.svg#icon-sparkles"></use></svg>
+                </div>
+                <h5>Ringkasan Cerdas</h5>
+                <span>Menggunakan Ollama LLM</span>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-circle icon-emerald-bg">
+                    <svg class="icon-md"><use href="assets/icons.svg#icon-shield-check"></use></svg>
+                </div>
+                <h5>100% Lokal</h5>
+                <span>Privasi Data Terjaga</span>
+            </div>
+        </div>
+    </div>
+</section>

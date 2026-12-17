@@ -1,0 +1,19 @@
+<svg viewBox="0 0 260 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="url(#sidebarWaveGrad)" stroke-width="1.15">
+    <path d="M-20 120 C 40 90, 90 175, 160 150 C 210 132, 240 170, 280 160" />
+    <path d="M-20 130 C 45 98, 95 183, 165 157 C 215 139, 242 177, 280 168" />
+    <path d="M-20 140 C 50 106, 100 191, 170 164 C 220 146, 244 184, 280 176" />
+    <path d="M-20 150 C 55 114, 105 199, 175 171 C 225 153, 246 191, 280 184" />
+    <path d="M-20 160 C 60 122, 110 207, 180 178 C 230 160, 248 198, 280 192" />
+    <path d="M-20 170 C 65 130, 115 215, 185 185 C 235 167, 250 205, 280 200" />
+    <path d="M-20 180 C 70 138, 120 223, 190 192 C 240 174, 252 212, 280 208" />
+    <path d="M-20 190 C 75 146, 125 231, 195 199 C 245 181, 254 219, 280 216" />
+  </g>
+  <defs>
+    <linearGradient id="sidebarWaveGrad" x1="0" y1="115" x2="260" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.9" />
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0.05" />
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,64 @@
+<svg viewBox="0 0 280 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow { animation: floatSlow 4.5s ease-in-out infinite; }
+    .float-delayed { animation: floatSlow 5s ease-in-out 1.2s infinite; }
+  </style>
+  <g stroke="#E0E7FF" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+    <line x1="65" y1="30" x2="58" y2="20" />
+    <line x1="74" y1="26" x2="72" y2="15" />
+    <line x1="58" y1="38" x2="48" y2="33" />
+  </g>
+  <g stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
+    <line x1="232" y1="24" x2="238" y2="13" />
+    <line x1="241" y1="31" x2="251" y2="24" />
+    <line x1="244" y1="41" x2="255" y2="40" />
+  </g>
+  <g class="float-delayed">
+    <path d="M52 118 L52 135 M38 135 L66 135" stroke="#93C5FD" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M36 92 C36 108, 68 108, 68 92" stroke="#BFDBFE" stroke-width="3.2" stroke-linecap="round" fill="none" />
+    <rect x="41" y="54" width="22" height="44" rx="11" fill="url(#micBodyGrad)" stroke="#DBEAFE" stroke-width="1.5" />
+    <path d="M41 74 H63" stroke="#3B82F6" stroke-width="1.5" />
+    <line x1="46" y1="62" x2="58" y2="62" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round" />
+    <line x1="46" y1="68" x2="58" y2="68" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round" />
+  </g>
+  <g class="float-slow">
+    <ellipse cx="162" cy="154" rx="85" ry="9" fill="#1E3A8A" opacity="0.45" />
+    <rect x="92" y="34" width="136" height="90" rx="10" transform="rotate(-3 92 34)" fill="#1E293B" stroke="#93C5FD" stroke-width="2" />
+    <rect x="98" y="40" width="124" height="76" rx="6" transform="rotate(-3 98 40)" fill="#0F172A" />
+    <g transform="rotate(-3 160 78)" stroke="url(#screenWave)" stroke-width="3.2" stroke-linecap="round">
+      <line x1="114" y1="74" x2="114" y2="82" />
+      <line x1="122" y1="68" x2="122" y2="88" />
+      <line x1="130" y1="61" x2="130" y2="95" />
+      <line x1="138" y1="70" x2="138" y2="86" />
+      <line x1="146" y1="56" x2="146" y2="100" />
+      <line x1="154" y1="64" x2="154" y2="92" />
+      <line x1="162" y1="52" x2="162" y2="104" />
+      <line x1="170" y1="66" x2="170" y2="90" />
+      <line x1="178" y1="59" x2="178" y2="97" />
+      <line x1="186" y1="69" x2="186" y2="87" />
+      <line x1="194" y1="64" x2="194" y2="92" />
+      <line x1="202" y1="73" x2="202" y2="83" />
+    </g>
+    <path d="M84 126 L232 119 L246 141 C248 144 246 147 242 147 L76 153 C72 153 70 150 72 147 L84 126 Z" fill="url(#laptopBaseGrad)" stroke="#DBEAFE" stroke-width="1.2" />
+    <path d="M144 139 L176 138 L179 144 L142 145 Z" fill="#93C5FD" opacity="0.6" />
+  </g>
+  <defs>
+    <linearGradient id="micBodyGrad" x1="41" y1="54" x2="63" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF" />
+      <stop offset="100%" stop-color="#93C5FD" />
+    </linearGradient>
+    <linearGradient id="laptopBaseGrad" x1="75" y1="125" x2="245" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DBEAFE" />
+      <stop offset="100%" stop-color="#93C5FD" />
+    </linearGradient>
+    <linearGradient id="screenWave" x1="114" y1="78" x2="202" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+</svg>
