@@ -1,0 +1,69 @@
+<section id="analysis-page" class="app-page d-none">
+    <div class="page-heading">
+        <div>
+            <h2>Hasil Analisis</h2>
+            <p>Eksplorasi ringkasan AI, poin penting, dan kesimpulan dari seluruh rekaman selesai.</p>
+        </div>
+
+        <!-- View Mode Switcher: Grid Bento vs Split-View -->
+        <div class="view-switcher" role="group" aria-label="Mode Tampilan Analisis">
+            <button type="button" id="analysis-view-grid-btn" class="view-switch-btn active" title="Tampilan Grid Kartu">
+                <svg class="icon-xs"><use href="assets/icons.svg#icon-grid"></use></svg>
+                <span>Grid Bento</span>
+            </button>
+            <button type="button" id="analysis-view-split-btn" class="view-switch-btn" title="Tampilan Split-View">
+                <svg class="icon-xs"><use href="assets/icons.svg#icon-split"></use></svg>
+                <span>Split-View</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Insight Strip: Ringkasan Kesiapan Materi -->
+    <div id="analysis-insight-strip" class="insight-strip-card">
+        <div class="insight-strip-metrics">
+            <div class="insight-metric">
+                <span>Siap Dianalisis</span>
+                <strong id="analysis-total-completed">0</strong>
+            </div>
+            <div class="insight-metric-divider"></div>
+            <div class="insight-metric">
+                <span>Ringkasan AI Siap</span>
+                <strong id="analysis-total-summarized" class="text-purple">0</strong>
+            </div>
+            <div class="insight-metric-divider"></div>
+            <div class="insight-metric">
+                <span>Belum Diringkas</span>
+                <strong id="analysis-total-pending" class="text-warning">0</strong>
+            </div>
+        </div>
+
+        <div class="insight-progress-box">
+            <div class="insight-progress-header">
+                <span>Cakupan Ringkasan AI</span>
+                <strong id="analysis-progress-percent">0%</strong>
+            </div>
+            <div class="insight-progress-track">
+                <div id="analysis-progress-fill" class="insight-progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toolbar Pencarian & Filter Chip Analisis -->
+    <div class="analysis-toolbar">
+        <div class="search-box">
+            <svg class="search-icon"><use href="assets/icons.svg#icon-search"></use></svg>
+            <input type="search" id="analysis-search" class="form-control" placeholder="Cari judul materi, ringkasan, atau poin penting...">
+        </div>
+
+        <div id="analysis-filter-chips" class="filter-chips-group">
+            <button type="button" class="filter-chip active" data-analysis-filter="all">Semua</button>
+            <button type="button" class="filter-chip" data-analysis-filter="summarized">Sudah Diringkas</button>
+            <button type="button" class="filter-chip" data-analysis-filter="pending">Belum Diringkas</button>
+        </div>
+    </div>
+
+    <!-- Container Dinamis (Grid Bento / Split-View) -->
+    <div id="analysis-recordings-list">
+        <p class="text-muted">Memuat hasil analisis...</p>
+    </div>
+</section>

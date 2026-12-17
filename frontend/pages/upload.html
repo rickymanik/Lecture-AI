@@ -1,0 +1,69 @@
+<section id="upload-page" class="app-page d-none">
+    <div class="page-heading">
+        <div>
+            <h2>Upload Audio</h2>
+            <p>Unggah rekaman untuk diproses oleh AI lokal.</p>
+        </div>
+    </div>
+
+    <div class="content-card upload-card">
+        <div class="upload-heading">
+            <div class="upload-icon">
+                <svg class="icon-xl"><use href="assets/icons.svg#icon-cloud-upload"></use></svg>
+            </div>
+            <h4>Unggah Rekaman Perkuliahan</h4>
+            <p>Pilih file audio dari komputer kamu atau seret file ke area di bawah.</p>
+        </div>
+
+        <form id="upload-form">
+            <div id="upload-drop-area" class="upload-drop-area">
+                <div class="upload-file-icon">
+                    <svg class="icon-lg"><use href="assets/icons.svg#icon-music"></use></svg>
+                </div>
+
+                <h5>Pilih File Audio</h5>
+                <p>Format MP3, WAV, M4A, OGG, atau FLAC</p>
+
+                <input type="file" id="audio-file" class="form-control" accept=".mp3,.wav,.m4a,.ogg,.flac" required>
+
+                <small>Ukuran maksimal file: 200 MB</small>
+            </div>
+
+            <div class="upload-actions">
+                <button type="submit" class="btn btn-primary">
+                    <svg class="icon-sm"><use href="assets/icons.svg#icon-upload-tray"></use></svg>
+                    <span>Upload Audio</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="content-card upload-information">
+        <h5>Informasi Pemrosesan</h5>
+        <div class="processing-steps-grid">
+            <div class="processing-step">
+                <span>1</span>
+                <div>
+                    <strong>Upload Audio</strong>
+                    <p>File audio disimpan secara lokal di perangkatmu.</p>
+                </div>
+            </div>
+
+            <div class="processing-step">
+                <span>2</span>
+                <div>
+                    <strong>Transkripsi Whisper</strong>
+                    <p>Audio diubah menjadi teks lengkap bertimestamp.</p>
+                </div>
+            </div>
+
+            <div class="processing-step">
+                <span>3</span>
+                <div>
+                    <strong>Ringkasan AI</strong>
+                    <p>Materi dirangkum menggunakan Ollama lokal.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
