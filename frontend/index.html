@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LectureAI - Local AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 1: AUTENTIKASI (LOGIN & REGISTER)                              -->
+    <!-- ===================================================================== -->
+    <div id="auth-partial-mount"></div>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN 2: MAIN APPLICATION                                            -->
+    <!-- ===================================================================== -->
+    <section id="dashboard-section" class="d-none">
+        <div class="app-layout">
+
+            <!-- Mobile Sidebar Backdrop -->
+            <div id="mobile-sidebar-backdrop" class="sidebar-backdrop d-none"></div>
+
+            <!-- DARK NAVY SIDEBAR -->
+            <aside id="main-sidebar" class="sidebar">
+
+                <!-- Dekorasi Gelombang Abstrak di Kiri Bawah Sidebar -->
+                <img src="assets/images/sidebar-wave.svg" alt="" class="sidebar-wave-decoration" aria-hidden="true">
+
+                <!-- Brand Header -->
+                <div class="sidebar-brand">
+                    <div class="sidebar-brand-left" data-page="dashboard-page">
+                        <div class="brand-logo-box brand-logo-sm">
+                            <svg class="icon-brand-sm"><use href="assets/icons.svg#icon-waveform"></use></svg>
+                        </div>
+                        <div>
+                            <h4>LectureAI</h4>
+                            <span>Local AI Assistant</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="close-mobile-sidebar" class="mobile-close-btn" aria-label="Tutup Menu">
+                        <svg class="icon-md"><use href="assets/icons.svg#icon-close"></use></svg>
+                    </button>
+                </div>
+
+                <!-- Sidebar Menu -->
+                <div class="sidebar-menu">
+                    <div class="sidebar-label">MENU UTAMA</div>
+
+                    <button type="button" class="sidebar-link active" data-page="dashboard-page">
+                        <svg class="menu-svg"><use href="assets/icons.svg#icon-dashboard"></use></svg>
+                        <span>Dashboard</span>
+                    </button>
+
+                    <button type="button" class="sidebar-link" data-page="recordings-page">
+                        <svg class="menu-svg"><use href="assets/icons.svg#icon-mic"></use></svg>
+                        <span>Semua Rekaman</span>
+                    </button>
+
+                    <button type="button" class="sidebar-link" data-page="upload-page">
+                        <svg class="menu-svg"><use href="assets/icons.svg#icon-cloud-upload"></use></svg>
+                        <span>Upload Audio</span>
+                    </button>
+
+                    <button type="button" class="sidebar-link" data-page="analysis-page">
+                        <svg class="menu-svg"><use href="assets/icons.svg#icon-sparkles"></use></svg>
+                        <span>Hasil Analisis</span>
+                    </button>
+
+                    <div class="sidebar-divider"></div>
+
+                    <div class="sidebar-label">PREFERENSI</div>
+
+                    <button type="button" class="sidebar-link" data-page="profile-page">
+                        <svg class="menu-svg"><use href="assets/icons.svg#icon-user-circle"></use></svg>
+                        <span>Profil Pengguna</span>
+                    </button>
+
+                    <button type="button" class="sidebar-link" data-page="settings-page">
+                        <svg class="menu-svg"><use href="assets/icons.svg#icon-settings"></use></svg>
+                        <span>Pengaturan</span>
+                    </button>
+
+                    <button type="button" class="sidebar-link" data-page="help-page">
+                        <svg class="menu-svg"><use href="assets/icons.svg#icon-help"></use></svg>
+                        <span>Bantuan</span>
+                    </button>
+
+                    <!-- Status AI Lokal & Beban Sistem -->
+                    <div class="sidebar-status-wrapper">
+                        <div class="sidebar-status-card">
+                            <div class="sidebar-status-top">
+                                <div class="sidebar-status-indicator">
+                                    <span id="ai-local-status-dot" class="sidebar-status-dot is-unreachable"></span>
+                                    <span id="ai-local-status-text" class="sidebar-status-text is-unreachable">AI Lokal Tidak Aktif</span>
+                                </div>
+                                <div class="sidebar-status-actions">
+                                    <span id="sidebar-queue-badge" class="sidebar-queue-badge">Idle</span>
+                                    <button
+                                        type="button"
+                                        id="sidebar-detail-toggle"
+                                        class="sidebar-detail-btn is-open"
+                                        title="Tampilkan rincian penggunaan per model"
+                                        aria-expanded="true"
+                                    >
+                                        <span>Detail</span>
+                                        <svg id="sidebar-detail-chevron" class="sidebar-detail-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p class="sidebar-model-desc">
+                                Whisper Large-v3-Turbo • Ollama <span>llama3.2</span>
+                            </p>
+
+                            <!-- Bento Grid: CPU, GPU, RAM, dan VRAM -->
+                            <div id="sidebar-resource-box" class="sidebar-bento-grid" title="Tampilan pratinjau resource lokal">
+                                <!-- Baris 1: CPU & GPU Side-by-Side -->
+                                <div class="sidebar-bento-row-2">
+                                    <!-- Mini-Card CPU -->
+                                    <div class="sidebar-metric-card">
+                                        <div class="sidebar-metric-header">
+                                            <span class="sidebar-metric-label">
+                                                <svg class="sidebar-metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                                                    <rect x="9" y="9" width="6" height="6" />
+                                                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+                                                </svg>
+                                                <span>CPU</span>
+                                            </span>
+                                            <span id="sidebar-cpu-val" class="sidebar-metric-val mono-text is-ok">18%</span>
+                                        </div>
+
+                                        <div class="sidebar-sparkline-wrap">
+                                            <svg class="sidebar-sparkline-svg" viewBox="0 0 80 20" preserveAspectRatio="none">
+                                                <defs>
+                                                    <linearGradient id="sidebar-cpu-spark-grad" x1="0" y1="0" x2="0" y2="1">
+                                                        <stop offset="0%" stop-color="#34d399" stop-opacity="0.32" />
+                                                        <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+                                                    </linearGradient>
+                                                </defs>
+                                                <polygon id="sidebar-cpu-spark-area" fill="url(#sidebar-cpu-spark-grad)" points="0,20 80,20" />
+                                                <polyline id="sidebar-cpu-spark-line" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="" />
+                                            </svg>
+                                        </div>
+
+                                        <div class="sidebar-resource-track">
+                                            <div id="sidebar-cpu-bar" class="sidebar-resource-fill is-ok" style="width: 18%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Mini-Card GPU -->
+                                    <div class="sidebar-metric-card">
+                                        <div class="sidebar-metric-header">
+                                            <span class="sidebar-metric-label">
+                                                <svg class="sidebar-metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <rect x="2" y="6" width="20" height="12" rx="2" />
+                                                    <circle cx="8" cy="12" r="2.5" />
+                                                    <circle cx="16" cy="12" r="2.5" />
+                                                    <path d="M6 18v2M18 18v2" />
+                                                </svg>
+                                                <span>GPU</span>
+                                            </span>
+                                            <span id="sidebar-gpu-val" class="sidebar-metric-val mono-text is-ok">12%</span>
+                                        </div>
+
+                                        <div class="sidebar-sparkline-wrap">
+                                            <svg class="sidebar-sparkline-svg" viewBox="0 0 80 20" preserveAspectRatio="none">
+                                                <defs>
+                                                    <linearGradient id="sidebar-gpu-spark-grad" x1="0" y1="0" x2="0" y2="1">
+                                                        <stop offset="0%" stop-color="#34d399" stop-opacity="0.32" />
+                                                        <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+                                                    </linearGradient>
+                                                </defs>
+                                                <polygon id="sidebar-gpu-spark-area" fill="url(#sidebar-gpu-spark-grad)" points="0,20 80,20" />
+                                                <polyline id="sidebar-gpu-spark-line" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="" />
+                                            </svg>
+                                        </div>
+
+                                        <div class="sidebar-resource-track">
+                                            <div id="sidebar-gpu-bar" class="sidebar-resource-fill is-ok" style="width: 12%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Baris 2: RAM (5 Segmen) -->
+                                <div class="sidebar-metric-card">
+                                    <div class="sidebar-metric-header">
+                                        <span class="sidebar-metric-label is-bright">
+                                            <svg class="sidebar-metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="3" y="7" width="18" height="10" rx="1.5" />
+                                                <path d="M7 7v4M11 7v4M15 7v4M19 7v4M6 17v2M10 17v2M14 17v2M18 17v2" />
+                                            </svg>
+                                            <span>RAM</span>
+                                        </span>
+                                        <div class="sidebar-mem-readout">
+                                            <span id="sidebar-ram-val" class="sidebar-mem-text mono-text">6.4 / 16 GB</span>
+                                            <span id="sidebar-ram-badge" class="sidebar-pct-badge mono-text is-ok">(40%)</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="sidebar-resource-track is-segmented">
+                                        <div id="sidebar-ram-bar" class="sidebar-resource-fill is-ok" style="width: 40%;"></div>
+                                        <span class="sidebar-seg-cut" style="left: 20%;"></span>
+                                        <span class="sidebar-seg-cut" style="left: 40%;"></span>
+                                        <span class="sidebar-seg-cut" style="left: 60%;"></span>
+                                        <span class="sidebar-seg-cut" style="left: 80%;"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Baris 3: VRAM (GPU) (5 Segmen) -->
+                                <div class="sidebar-metric-card">
+                                    <div class="sidebar-metric-header">
+                                        <span class="sidebar-metric-label is-bright">
+                                            <svg class="sidebar-metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="2" y="6" width="20" height="12" rx="2" />
+                                                <circle cx="8" cy="12" r="2.2" />
+                                                <path d="M14 9.5h4M14 14.5h4M6 18v2M18 18v2" />
+                                            </svg>
+                                            <span>VRAM (GPU)</span>
+                                        </span>
+                                        <div class="sidebar-mem-readout">
+                                            <span id="sidebar-vram-val" class="sidebar-mem-text mono-text">2.8 / 8 GB</span>
+                                            <span id="sidebar-vram-badge" class="sidebar-pct-badge mono-text is-cyan">(35%)</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="sidebar-resource-track is-segmented">
+                                        <div id="sidebar-vram-bar" class="sidebar-resource-fill is-cyan" style="width: 35%;"></div>
+                                        <span class="sidebar-seg-cut" style="left: 20%;"></span>
+                                        <span class="sidebar-seg-cut" style="left: 40%;"></span>
+                                        <span class="sidebar-seg-cut" style="left: 60%;"></span>
+                                        <span class="sidebar-seg-cut" style="left: 80%;"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Panel Rincian Penggunaan Per Model -->
+                            <div id="sidebar-resource-drawer" class="sidebar-model-drawer">
+                                <div class="sidebar-drawer-title">RINCIAN PENGGUNAAN MODEL</div>
+
+                                <div class="sidebar-model-list">
+                                    <!-- Model 1: Ollama (Llama3.2) -->
+                                    <div class="sidebar-model-box">
+                                        <div class="sidebar-model-head">
+                                            <div class="sidebar-model-name-wrap">
+                                                <span class="sidebar-model-dot is-blue"></span>
+                                                <span class="sidebar-model-name">Ollama (Llama3.2)</span>
+                                            </div>
+                                            <span class="sidebar-model-tag is-llm mono-text">LLM</span>
+                                        </div>
+
+                                        <div class="sidebar-model-metrics">
+                                            <div class="sidebar-model-stat">
+                                                <span>CPU</span>
+                                                <div class="sidebar-mini-stat-right">
+                                                    <span id="sidebar-ollama-cpu-val" class="mono-text is-ok">12%</span>
+                                                    <span class="sidebar-mini-track">
+                                                        <span id="sidebar-ollama-cpu-bar" class="sidebar-mini-fill is-ok" style="width: 12%;"></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="sidebar-model-stat">
+                                                <span>GPU</span>
+                                                <div class="sidebar-mini-stat-right">
+                                                    <span id="sidebar-ollama-gpu-val" class="mono-text is-cyan">8%</span>
+                                                    <span class="sidebar-mini-track">
+                                                        <span id="sidebar-ollama-gpu-bar" class="sidebar-mini-fill is-cyan" style="width: 8%;"></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="sidebar-model-stat">
+                                                <span>RAM</span>
+                                                <strong id="sidebar-ollama-ram-val" class="mono-text">1.2 GB</strong>
+                                            </div>
+                                            <div class="sidebar-model-stat">
+                                                <span>VRAM</span>
+                                                <strong id="sidebar-ollama-vram-val" class="mono-text">2.2 GB</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Model 2: Whisper Large-v3-Turbo -->
+                                    <div class="sidebar-model-box">
+                                        <div class="sidebar-model-head">
+                                            <div class="sidebar-model-name-wrap">
+                                                <span class="sidebar-model-dot is-purple"></span>
+                                                <span class="sidebar-model-name">Whisper Large-v3-Turbo</span>
+                                            </div>
+                                            <span class="sidebar-model-tag is-stt mono-text">STT</span>
+                                        </div>
+
+                                        <div class="sidebar-model-metrics">
+                                            <div class="sidebar-model-stat">
+                                                <span>CPU</span>
+                                                <div class="sidebar-mini-stat-right">
+                                                    <span id="sidebar-whisper-cpu-val" class="mono-text is-ok">2%</span>
+                                                    <span class="sidebar-mini-track">
+                                                        <span id="sidebar-whisper-cpu-bar" class="sidebar-mini-fill is-ok" style="width: 2%;"></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="sidebar-model-stat">
+                                                <span>GPU</span>
+                                                <div class="sidebar-mini-stat-right">
+                                                    <span id="sidebar-whisper-gpu-val" class="mono-text is-cyan">0%</span>
+                                                    <span class="sidebar-mini-track">
+                                                        <span id="sidebar-whisper-gpu-bar" class="sidebar-mini-fill is-cyan" style="width: 0%;"></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="sidebar-model-stat">
+                                                <span>RAM</span>
+                                                <strong id="sidebar-whisper-ram-val" class="mono-text">0.8 GB</strong>
+                                            </div>
+                                            <div class="sidebar-model-stat">
+                                                <span>VRAM</span>
+                                                <strong id="sidebar-whisper-vram-val" class="mono-text">0.6 GB</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer Kartu -->
+                            <div class="sidebar-card-footer">
+                                <span id="sidebar-workload-context" class="sidebar-context-text">Optimal</span>
+                                <span id="sidebar-queue-status" class="sidebar-queue-text">Antrean: 0 rekaman diproses</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Footer: Logout & Versi -->
+                <div class="sidebar-footer">
+                    <button type="button" id="logout-button" class="sidebar-logout">
+                        <svg class="icon-sm"><use href="assets/icons.svg#icon-logout"></use></svg>
+                        <span>Logout</span>
+                    </button>
+                    <div class="sidebar-version">v1.0.0</div>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+
+                <!-- TOP HEADER -->
+                <header class="top-header">
+                    <div class="header-left">
+                        <button type="button" id="open-mobile-sidebar" class="mobile-menu-btn" aria-label="Buka Menu">
+                            <svg class="icon-md"><use href="assets/icons.svg#icon-menu"></use></svg>
+                        </button>
+                        <div>
+                            <span class="header-overline">LOCAL AI ASSISTANT</span>
+                            <h5 id="page-header-title">Dashboard</h5>
+                        </div>
+                    </div>
+
+                    <div class="header-right">
+                        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" title="Ubah Tema Light / Dark Mode" aria-label="Ubah Tema">
+                            <svg id="theme-icon-moon" class="icon-md"><use href="assets/icons.svg#icon-moon"></use></svg>
+                            <svg id="theme-icon-sun" class="icon-md d-none"><use href="assets/icons.svg#icon-sun"></use></svg>
+                        </button>
+
+                        <div class="header-divider"></div>
+
+                        <div class="header-user" data-page="profile-page" title="Lihat Profil Pengguna">
+                            <div id="header-user-avatar" class="header-user-avatar">PG</div>
+                            <div class="header-user-info">
+                                <strong id="header-username">Pengguna</strong>
+                                <span>Pengguna LectureAI</span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- PAGE CONTAINER (MOUNT POINTS PER HALAMAN) -->
+                <div class="page-container">
+                    <div id="dashboard-partial-mount"></div>
+                    <div id="recordings-partial-mount"></div>
+                    <div id="upload-partial-mount"></div>
+                    <div id="analysis-partial-mount"></div>
+                    <div id="detail-partial-mount"></div>
+                    <div id="preferences-partial-mount"></div>
+                </div>
+
+                <!-- FOOTER -->
+                <footer class="app-footer">
+                    <span>© 2026 LectureAI</span>
+                    <span>Local AI Assistant</span>
+                </footer>
+
+            </main>
+        </div>
+    </section>
+
+    <!-- MODAL KONFIRMASI HAPUS -->
+    <div id="modals-partial-mount"></div>
+
+    <!-- NOTIFICATION -->
+    <div id="notification" class="d-none" role="alert" aria-live="polite"></div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

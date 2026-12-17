@@ -1,0 +1,113 @@
+<!-- LOGIN SECTION -->
+<section id="login-section" class="auth-section">
+    <div class="auth-container">
+        <div class="auth-brand">
+            <div class="brand-logo-box">
+                <svg class="icon-brand"><use href="assets/icons.svg#icon-waveform"></use></svg>
+            </div>
+            <h1>LectureAI</h1>
+            <p>Local AI Assistant</p>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <h2>Selamat Datang</h2>
+                <p>Masuk untuk menggunakan LectureAI</p>
+            </div>
+
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-username" class="form-label">Username</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon"><use href="assets/icons.svg#icon-user"></use></svg>
+                        <input type="text" id="login-username" class="form-input" placeholder="Masukkan username" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password" class="form-label">Password</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon"><use href="assets/icons.svg#icon-lock"></use></svg>
+                        <input type="password" id="login-password" class="form-input" placeholder="Masukkan password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>Login</span>
+                    <svg class="icon-sm"><use href="assets/icons.svg#icon-arrow-right"></use></svg>
+                </button>
+            </form>
+
+            <p class="auth-switch-text">
+                Belum memiliki akun?
+                <a href="#" id="show-register">Daftar sekarang</a>
+            </p>
+        </div>
+
+        <p class="auth-footer">
+            <svg class="icon-xs icon-emerald"><use href="assets/icons.svg#icon-shield-check"></use></svg>
+            <span>LectureAI · AI-powered lecture assistant</span>
+        </p>
+    </div>
+</section>
+
+<!-- REGISTER SECTION -->
+<section id="register-section" class="auth-section d-none">
+    <div class="auth-container">
+        <div class="auth-brand">
+            <div class="brand-logo-box">
+                <svg class="icon-brand"><use href="assets/icons.svg#icon-waveform"></use></svg>
+            </div>
+            <h1>LectureAI</h1>
+            <p>Local AI Assistant</p>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <h2>Buat Akun</h2>
+                <p>Daftar untuk mulai menggunakan LectureAI</p>
+            </div>
+
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="register-username" class="form-label">Username</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon"><use href="assets/icons.svg#icon-user"></use></svg>
+                        <input type="text" id="register-username" class="form-input" placeholder="Buat username" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-email" class="form-label">Email</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon"><use href="assets/icons.svg#icon-mail"></use></svg>
+                        <input type="email" id="register-email" class="form-input" placeholder="Masukkan email" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-password" class="form-label">Password</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon"><use href="assets/icons.svg#icon-lock"></use></svg>
+                        <input type="password" id="register-password" class="form-input" placeholder="Buat password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>Daftar</span>
+                    <svg class="icon-sm"><use href="assets/icons.svg#icon-user-plus"></use></svg>
+                </button>
+            </form>
+
+            <p class="auth-switch-text">
+                Sudah memiliki akun?
+                <a href="#" id="show-login">Login di sini</a>
+            </p>
+        </div>
+
+        <p class="auth-footer">
+            <svg class="icon-xs icon-emerald"><use href="assets/icons.svg#icon-shield-check"></use></svg>
+            <span>LectureAI · AI-powered lecture assistant</span>
+        </p>
+    </div>
+</section>

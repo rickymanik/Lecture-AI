@@ -1,0 +1,164 @@
+<section id="recording-detail-page" class="app-page d-none">
+    <div class="detail-navigation">
+        <button type="button" id="back-to-recordings" class="btn btn-outline-secondary btn-sm">
+            <svg class="icon-xs"><use href="assets/icons.svg#icon-arrow-left"></use></svg>
+            <span>Kembali ke Rekaman</span>
+        </button>
+    </div>
+
+    <div class="page-heading detail-heading">
+        <div>
+            <span class="section-eyebrow">HASIL PEMROSESAN AI</span>
+            <h2 id="results-title">Detail Rekaman</h2>
+            <p id="recording-detail-description">Hasil transkripsi dan ringkasan materi perkuliahan.</p>
+        </div>
+
+        <div class="detail-status" id="recording-detail-status">Selesai</div>
+    </div>
+
+    <!-- DETAIL INFORMATION (3 CARDS) -->
+    <div class="detail-information-grid">
+        <div class="detail-info-card">
+            <span>Bahasa</span>
+            <strong id="transcription-language">Bahasa: -</strong>
+        </div>
+
+        <div class="detail-info-card">
+            <span>Durasi Audio</span>
+            <strong id="transcription-duration">Durasi: -</strong>
+        </div>
+
+        <div class="detail-info-card">
+            <span>Waktu Proses</span>
+            <strong id="transcription-processing-time">Waktu proses: -</strong>
+        </div>
+    </div>
+
+    <!-- DETAIL TABS & CONTENT -->
+    <div class="content-card detail-content-card">
+        <div class="detail-tabs">
+            <button type="button" id="show-transcription-tab" class="result-tab active">
+                <svg class="icon-xs"><use href="assets/icons.svg#icon-align-left"></use></svg>
+                <span>Transkrip</span>
+            </button>
+
+            <button type="button" id="show-summary-tab" class="result-tab">
+                <svg class="icon-xs"><use href="assets/icons.svg#icon-sparkles"></use></svg>
+                <span>Ringkasan AI</span>
+            </button>
+
+            <button type="button" id="show-ask-tab" class="result-tab">
+                <svg class="icon-xs"><use href="assets/icons.svg#icon-message"></use></svg>
+                <span>Tanya Materi</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: TRANSCRIPTION -->
+        <div id="transcription-view">
+            <div class="result-section-heading">
+                <div>
+                    <h4>Teks Transkripsi</h4>
+                    <p>Hasil lengkap pengenalan suara Whisper.</p>
+                </div>
+            </div>
+
+            <div id="transcription-content" class="result-text">Memuat transkrip...</div>
+        </div>
+
+        <!-- TAB 2: SUMMARY -->
+        <div id="summary-view" class="d-none">
+            <div class="summary-toolbar">
+                <div>
+                    <h4>Ringkasan Materi</h4>
+                    <p>Ringkasan yang dihasilkan oleh AI lokal.</p>
+                </div>
+
+                <button type="button" id="generate-summary-button" class="btn btn-primary btn-sm">
+                    ✧ Buat Ringkasan
+                </button>
+            </div>
+
+            <div class="detail-info-card summary-time-card">
+                <span>Waktu Proses Ringkasan</span>
+                <strong id="summary-processing-time">-</strong>
+            </div>
+
+            <div id="summary-content" class="result-text summary-text">
+                Ringkasan belum tersedia.
+            </div>
+
+            <div class="key-points-section">
+                <h5>Poin-Poin Penting</h5>
+                <ul id="key-points-list" class="key-points-list"></ul>
+            </div>
+
+            <div class="key-points-section">
+                <h5>Kesimpulan</h5>
+                <div id="conclusion-content" class="result-text conclusion-box">
+                    Kesimpulan belum tersedia.
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: TANYA MATERI -->
+        <div id="ask-view" class="d-none">
+            <div class="result-section-heading ask-header-row">
+                <div>
+                    <h4>Diskusi &amp; Tanya Jawab Materi</h4>
+                    <p>Ajukan pertanyaan atau minta Ollama lokal membuatkan soal latihan dari rekaman ini.</p>
+                </div>
+                <span class="placeholder-badge">Belum Terhubung Backend</span>
+            </div>
+
+            <div id="detail-ask-messages" class="ask-messages-box">
+                <div class="ask-msg-ai">
+                    <div class="ask-ai-avatar">✦</div>
+                    <div class="ask-ai-bubble">
+                        Antarmuka Tanya Materi siap digunakan. Fitur percakapan langsung dengan Ollama lokal pada rekaman ini akan aktif setelah endpoint chat ditambahkan di backend.
+                    </div>
+                </div>
+            </div>
+
+            <form id="detail-ask-form" class="ask-input-form">
+                <input type="text" id="detail-ask-input" class="form-control" placeholder="Tulis pertanyaan tentang materi ini ke Ollama lokal...">
+                <button type="submit" class="btn btn-primary">
+                    <span>Kirim</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- EXPORT AREA -->
+    <div class="content-card export-card">
+        <div class="content-card-header">
+            <div>
+                <h4>Ekspor Hasil Analisis</h4>
+                <p>Simpan hasil materi ke dokumen.</p>
+            </div>
+        </div>
+
+        <div class="export-options">
+            <div class="export-option">
+                <div class="export-file-icon export-pdf-icon">PDF</div>
+                <div class="export-option-info">
+                    <strong>Export PDF</strong>
+                    <span>Dokumen siap dibaca dan dicetak.</span>
+                </div>
+                <button type="button" id="export-summary-pdf" class="btn btn-outline-secondary btn-sm" disabled>
+                    Unduh PDF
+                </button>
+            </div>
+
+            <div class="export-option">
+                <div class="export-file-icon export-word-icon">W</div>
+                <div class="export-option-info">
+                    <strong>Export MS Word</strong>
+                    <span>Dokumen DOCX yang dapat diedit.</span>
+                </div>
+                <button type="button" id="export-summary-docx" class="btn btn-outline-secondary btn-sm" disabled>
+                    Unduh Word
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
